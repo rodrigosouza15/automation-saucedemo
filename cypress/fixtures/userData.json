@@ -4,9 +4,29 @@
       "username": "standard_user",
       "password": "secret_sauce"
     },
-    "loginFail": {
+    "loginBlocked": {
       "username": "locked_out_user",
       "password": "secret_sauce"
+    },
+    "passwordIncorrect": {
+      "username": "standard_user",
+      "password": "wrong_password"
+    },
+    "usernameIncorrect": {
+      "username": "wrong_user",
+      "password": "secret_sauce"
+    },
+    "loginAndPasswordIncorrect": {
+      "username": "wrong_user",
+      "password": "wrong_password"
+    },
+    "usernameEmpty": {
+      "username": "",
+      "password": "secret_sauce"
+    },
+    "passwordEmpty": {
+      "username": "standard_user",
+      "password": ""
     }
-}
+  }
 }
