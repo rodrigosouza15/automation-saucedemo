@@ -1,57 +1,64 @@
 class LoginPage {
+  selectors = {
+    usernameField: '[data-test="username"]',
+    passwordField: '[data-test="password"]',
+    loginButton: '[data-test="login-button"]',
+    errorMessage: '[data-test="error"]',
+  }
 
-    selectorList() {
-        const selectors = {
-            usernameField: '[data-test="username"]',
-            passwordField: '[data-test="password"]',
-            loginButton: '[data-test="login-button"]',
-            errorMessage: '[data-test="error"]'
-        }
-        return selectors
-    }
+  accessLoginPage() {
+    cy.visit('/')
+  }
 
-    accessLoginPage() {
-        cy.visit("/");
-    }
+  loginWithAnyUser(username, password) {
+    cy.get(this.selectors.usernameField).type(username)
+    cy.get(this.selectors.passwordField).type(password)
+    cy.get(this.selectors.loginButton).click()
+  }
 
-    loginWithAnyUser(username, password) {
-        cy.get(this.selectorList().usernameField).type(username)
-        cy.get(this.selectorList().passwordField).type(password)
-        cy.get(this.selectorList().loginButton).click()
-    }
+  loginWithEmptyUsername(password) {
+    cy.get(this.selectors.usernameField).clear()
+    cy.get(this.selectors.passwordField).type(password)
+    cy.get(this.selectors.loginButton).click()
+  }
 
-    fillUserNameEmpty(password) {
-        cy.get(this.selectorList().usernameField).clear()
-        cy.get(this.selectorList().passwordField).type(password)
-        cy.get(this.selectorList().loginButton).click()
-    }
+  loginWithEmptyPassword(username) {
+    cy.get(this.selectors.usernameField).type(username)
+    cy.get(this.selectors.passwordField).clear()
+    cy.get(this.selectors.loginButton).click()
+  }
 
-    fillPasswordEmpty(username) {
-        cy.get(this.selectorList().usernameField).type(username)
-        cy.get(this.selectorList().passwordField).clear()
-        cy.get(this.selectorList().loginButton).click()
-    }
+  checkLoginSuccess() {
+    cy.url().should('include', '/inventory.html')
+  }
 
-    checkLoginSuccess() {
-        cy.url().should('include', '/inventory.html')
-    }
+  checkLoginBlocked() {
+    cy.get(this.selectors.errorMessage).should(
+      'contain',
+      'Epic sadface: Sorry, this user has been locked out.',
+    )
+  }
 
-    checkLoginBlocked() {
-        cy.get(this.selectorList().errorMessage).should('contain', 'Epic sadface: Sorry, this user has been locked out.')
-    }
+  checkLoginFail() {
+    cy.get(this.selectors.errorMessage).should(
+      'contain',
+      'Epic sadface: Username and password do not match any user in this service',
+    )
+  }
 
-    checkLoginFail() {
-        cy.get(this.selectorList().errorMessage).should('contain', 'Epic sadface: Username and password do not match any user in this service')
-    }
+  checkUsernameEmpty() {
+    cy.get(this.selectors.errorMessage).should(
+      'contain',
+      'Epic sadface: Username is required',
+    )
+  }
 
-    checkUsernameEmpty() {
-        cy.get(this.selectorList().errorMessage).should('contain', 'Epic sadface: Username is required')
-    }
-
-    checkPasswordEmpty() {
-        cy.get(this.selectorList().errorMessage).should('contain', 'Epic sadface: Password is required')
-    }
-
+  checkPasswordEmpty() {
+    cy.get(this.selectors.errorMessage).should(
+      'contain',
+      'Epic sadface: Password is required',
+    )
+  }
 }
 
-export default LoginPage;
+export default new LoginPage()

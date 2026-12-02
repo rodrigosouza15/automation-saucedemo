@@ -16,7 +16,7 @@
       "username": "wrong_user",
       "password": "secret_sauce"
     },
-    "loginAndPasswordIncorrect": {
+    "usernameAndPasswordIncorrect": {
       "username": "wrong_user",
       "password": "wrong_password"
     },
